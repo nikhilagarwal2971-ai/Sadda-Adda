@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Booking Invoice – Noida – 04 Dec 2026 (Draft)</title>
+<style>
+  :root { --ink:#1f2328; --muted:#6a737d; --line:#d8dee4; --accent:#2f5d8a; }
+  * { box-sizing:border-box; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color:var(--ink); background:#f4f5f7; margin:0; padding:32px 16px; }
+  .page { max-width:800px; margin:0 auto; background:#fff; padding:48px; border:1px solid var(--line); position:relative; }
+  .draft { position:absolute; top:20px; right:24px; font-size:12px; font-weight:700; letter-spacing:.12em; color:#b42318; border:1px solid #b42318; padding:3px 8px; }
+  h1 { margin:0 0 4px; font-size:28px; color:var(--accent); }
+  .sub { color:var(--muted); font-size:14px; }
+  .row { display:flex; gap:32px; margin-top:32px; flex-wrap:wrap; }
+  .col { flex:1; min-width:220px; }
+  .label { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin-bottom:6px; }
+  .ph { background:#fff7d6; padding:0 3px; }
+  table { width:100%; border-collapse:collapse; margin-top:32px; font-size:14px; }
+  th, td { padding:10px 8px; border-bottom:1px solid var(--line); text-align:left; }
+  th { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+  td.num, th.num { text-align:right; font-variant-numeric: tabular-nums; }
+  .totals { width:320px; margin-left:auto; margin-top:16px; font-size:14px; }
+  .totals div { display:flex; justify-content:space-between; padding:6px 8px; }
+  .totals .grand { border-top:2px solid var(--ink); font-weight:700; font-size:16px; margin-top:4px; padding-top:10px; }
+  .notes { margin-top:40px; font-size:13px; color:var(--muted); line-height:1.6; }
+  .sign { margin-top:48px; text-align:right; font-size:13px; }
+  @media print { body { background:#fff; padding:0; } .page { border:none; } .ph { background:none; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="draft">DRAFT</div>
+
+  <h1>Booking Invoice</h1>
+  <div class="sub">Short-term stay · Noida, Uttar Pradesh</div>
+
+  <div class="row">
+    <div class="col">
+      <div class="label">Issued by (Host)</div>
+      <strong class="ph">[Host / Business Name]</strong><br>
+      <span class="ph">[Property address]</span><br>
+      Noida, Uttar Pradesh <span class="ph">[PIN]</span><br>
+      GSTIN: <span class="ph">[GSTIN, if registered]</span><br>
+      Phone: <span class="ph">[+91 XXXXX XXXXX]</span>
+    </div>
+    <div class="col">
+      <div class="label">Billed to (Guest)</div>
+      <strong class="ph">[Guest Name]</strong><br>
+      <span class="ph">[Guest address]</span><br>
+      Phone: <span class="ph">[Guest phone]</span><br>
+      Email: <span class="ph">[Guest email]</span>
+    </div>
+    <div class="col">
+      <div class="label">Invoice details</div>
+      Invoice No: <span class="ph">INV-2026-12-001</span><br>
+      Invoice Date: 04 Dec 2026<br>
+      Booking platform: Airbnb<br>
+      Booking ref: <span class="ph">[Confirmation code]</span><br>
+      Payment status: <span class="ph">[Paid / Due]</span>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col">
+      <div class="label">Stay</div>
+      Property: <span class="ph">[Listing name, e.g. 2BHK, Sector 50]</span><br>
+      Check-in: 04 Dec 2026, <span class="ph">2:00 PM</span><br>
+      Check-out: <span class="ph">05 Dec 2026, 11:00 AM</span><br>
+      Guests: <span class="ph">[2 adults]</span>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Description</th><th class="num">Qty</th><th class="num">Rate (₹)</th><th class="num">Amount (₹)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Accommodation – per night</td><td class="num"><span class="ph">1</span></td><td class="num"><span class="ph">0.00</span></td><td class="num"><span class="ph">0.00</span></td></tr>
+      <tr><td>Cleaning fee</td><td class="num">1</td><td class="num"><span class="ph">0.00</span></td><td class="num"><span class="ph">0.00</span></td></tr>
+      <tr><td>Extra guest charge</td><td class="num"><span class="ph">0</span></td><td class="num"><span class="ph">0.00</span></td><td class="num"><span class="ph">0.00</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="totals">
+    <div><span>Subtotal</span><span class="ph">₹0.00</span></div>
+    <div><span>Discount</span><span class="ph">– ₹0.00</span></div>
+    <div><span>GST @ <span class="ph">[rate]</span>% (SAC 9963)</span><span class="ph">₹0.00</span></div>
+    <div class="grand"><span>Total</span><span class="ph">₹0.00</span></div>
+  </div>
+
+  <div class="notes">
+    <strong>Payment:</strong> <span class="ph">[Collected via Airbnb / UPI / Bank transfer – details]</span><br>
+    <strong>Cancellation:</strong> As per the policy shown on the booking.<br>
+    <strong>House rules:</strong> <span class="ph">[e.g. no smoking, quiet hours 10 PM–7 AM]</span><br>
+    Thank you for staying with us!
+  </div>
+
+  <div class="sign">
+    ______________________<br>
+    Authorised signatory, <span class="ph">[Host / Business Name]</span>
+  </div>
+</div>
+</body>
+</html>
