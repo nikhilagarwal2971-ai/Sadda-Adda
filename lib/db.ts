@@ -73,3 +73,13 @@ export function dbErrorMessage(e: unknown): string {
   console.error(e);
   return "Something went wrong. Please try again.";
 }
+
+/**
+ * Runs queries one after another on the same client. A PoolClient (and its transaction) can only
+ * execute one statement at a time; issuing them concurrently is deprecated in pg and serialised anyway.
+ */
+export async function inSeries<const T extends readonly (() => Promise<unknown>)[]>(fns: T): Promise<{ -readonly [K in keyof T]: Awaited<ReturnType<T[K]>> }> {
+  const out: unknown[] = [];
+  for (const f of fns) out.push(await f());
+  return out as { -readonly [K in keyof T]: Awaited<ReturnType<T[K]>> };
+}

@@ -17,7 +17,7 @@ export const CardInput = z.object({
   card_name: z.string().trim().min(1).max(80),
   issuer: z.string().trim().min(1).max(80),
   network: z.enum(["visa", "mastercard", "rupay", "amex", "diners", "other"]).optional(),
-  last_four: z.string().regex(/^\d{4}$/, "Enter the last 4 digits").optional().or(z.literal("")).transform((v) => v || undefined),
+  last_four: z.string().regex(/^\d{4}$/, "Enter the last 4 digits").optional(),
   credit_limit: posMoney.refine((v) => D(v).gt(0), "Credit limit must be greater than zero"),
   statement_day: z.coerce.number().int().min(1).max(28),
   due_day: z.coerce.number().int().min(1).max(28),
@@ -98,11 +98,11 @@ export const LoanInput = z.object({
   outstanding_principal: posMoney,
   interest_rate: z.coerce.number().min(0).max(99),
   tenure_months: z.coerce.number().int().min(1).max(600),
-  emi_amount: posMoney.optional().or(z.literal("")).transform((v) => v || undefined),
+  emi_amount: posMoney.optional(),
   emi_day: z.coerce.number().int().min(1).max(28).default(5),
   start_date: isoDate,
   /** if set, the loan is disbursed into this account (Dr bank / Cr loan) instead of opening-balance equity */
-  disbursed_to_account_id: uuid.optional().or(z.literal("")).transform((v) => v || undefined),
+  disbursed_to_account_id: uuid.optional(),
 }).refine((l) => D(l.outstanding_principal).lte(D(l.principal_amount)), { path: ["outstanding_principal"], message: "Outstanding cannot exceed principal" });
 
 export async function createLoan(db: Db, l: z.infer<typeof LoanInput>) {
@@ -163,7 +163,7 @@ export const RepaymentInput = z.object({
   from_account_id: uuid,
   payment_date: isoDate,
   total: posMoney.refine((v) => D(v).gt(0), "Amount must be greater than zero"),
-  interest: posMoney.optional().or(z.literal("")).transform((v) => v || undefined),
+  interest: posMoney.optional(),
   charges: posMoney.default("0"),
   idempotency_key: z.string().max(100).optional(),
 });
@@ -216,7 +216,7 @@ export const TradeInput = z.object({
   quantity: z.string().regex(/^\d{1,16}(\.\d{1,8})?$/, "Enter a valid quantity").refine((v) => D(v).gt(0), "Quantity must be greater than zero"),
   price: z.string().regex(/^\d{1,12}(\.\d{1,8})?$/, "Enter a valid price"),
   fees: posMoney.default("0"),
-  cash_account_id: uuid.optional().or(z.literal("")).transform((v) => v || undefined),
+  cash_account_id: uuid.optional(),
   idempotency_key: z.string().max(100).optional(),
 });
 
@@ -288,11 +288,11 @@ export async function portfolio(db: Db, today: string) {
 export const AssetInput = z.object({
   asset_name: z.string().trim().min(1).max(120),
   asset_type: z.enum(["real_estate", "vehicle", "gold", "jewellery", "collectible", "business", "receivable", "other"]),
-  purchase_date: isoDate.optional().or(z.literal("")).transform((v) => v || undefined),
-  purchase_cost: posMoney.optional().or(z.literal("")).transform((v) => v || undefined),
+  purchase_date: isoDate.optional(),
+  purchase_cost: posMoney.optional(),
   current_value: posMoney,
   valuation_date: isoDate,
-  linked_account_id: uuid.optional().or(z.literal("")).transform((v) => v || undefined),
+  linked_account_id: uuid.optional(),
   notes: z.string().max(500).optional(),
 });
 export async function createAsset(db: Db, a: z.infer<typeof AssetInput>) {
@@ -308,7 +308,7 @@ export const LiabilityInput = z.object({
   liability_type: z.enum(["informal_loan", "tax_payable", "payable", "other"]),
   outstanding_amount: posMoney,
   valuation_date: isoDate,
-  linked_loan_id: uuid.optional().or(z.literal("")).transform((v) => v || undefined),
+  linked_loan_id: uuid.optional(),
   notes: z.string().max(500).optional(),
 });
 export async function createLiability(db: Db, l: z.infer<typeof LiabilityInput>) {

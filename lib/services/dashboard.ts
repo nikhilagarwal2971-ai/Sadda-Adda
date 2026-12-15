@@ -1,4 +1,4 @@
-import type { Db } from "../db";
+import { inSeries, type Db } from "../db";
 import { D, money } from "../finance/decimal";
 import { previousPeriod, resolvePeriod, type PeriodKey, addDays } from "../finance/periods";
 import { formatMoney } from "../format";
@@ -67,7 +67,7 @@ export async function dashboardData(db: Db, today: string, periodKey: PeriodKey,
   const profile = await getProfile(db);
   const period = resolvePeriod(periodKey, today, profile.financial_year_start_month, custom);
   const prev = previousPeriod(period);
-  const [cur, pre] = await Promise.all([periodLines(db, period.start, period.end), periodLines(db, prev.start, prev.end)]);
+  const [cur, pre] = await inSeries([() => periodLines(db, period.start, period.end), () => periodLines(db, prev.start, prev.end)]);
   const m = metricsFromLines(cur);
   const p = metricsFromLines(pre);
   const [cashflow, categories, budget, accounts, recent, upcoming, nw, history, cards, docs] = [
@@ -107,14 +107,13 @@ export async function dashboardData(db: Db, today: string, periodKey: PeriodKey,
 /** Lightweight data for the right-hand context panel (shown on every page). */
 export async function contextPanelData(db: Db, today: string) {
   const profile = await getProfile(db);
-  const [upcoming, recent, budget, unread] = await Promise.all([
-    upcomingPayments(db, today, 14),
-    listTransactions(db, TransactionFilter.parse({ size: 5 })),
-    activeBudgetFor(db, today),
-    db.query("select count(*)::int as n from notifications where read_at is null and status <> 'dismissed'"),
-  ]);
+  const [upcoming, recent, budget, unread] = await inSeries([
+    () => upcomingPayments(db, today, 14),
+    () => listTransactions(db, TransactionFilter.parse({ size: 5 })),
+    () => activeBudgetFor(db, today),
+    () => db.query("select count(*)::int as n from notifications where read_at is null and status <> 'dismissed'")]);
   const prevStart = addDays(today, -30);
-  const [cur, prevLines] = await Promise.all([periodLines(db, prevStart, today), periodLines(db, addDays(prevStart, -30), addDays(prevStart, -1))]);
+  const [cur, prevLines] = await inSeries([() => periodLines(db, prevStart, today), () => periodLines(db, addDays(prevStart, -30), addDays(prevStart, -1))]);
   const c = metricsFromLines(cur);
   const pr = metricsFromLines(prevLines);
   return {

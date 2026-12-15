@@ -11,6 +11,7 @@ const posMoney = z.string().trim().regex(/^\d{1,15}(\.\d{1,4})?$/, "Enter a vali
 const uuid = z.string().uuid();
 
 // ---------------------------------------------------------------- budgets
+export const Allocations = z.array(z.object({ category_id: uuid, allocated_amount: posMoney, alert_threshold: z.coerce.number().min(1).max(200).default(80) })).default([]);
 export const BudgetInput = z.object({
   budget_name: z.string().trim().min(1).max(100),
   period_type: z.enum(["monthly", "annual", "custom"]),
@@ -18,7 +19,7 @@ export const BudgetInput = z.object({
   end_date: isoDate,
   total_budget: posMoney,
   rollover_enabled: z.boolean().default(false),
-  allocations: z.array(z.object({ category_id: uuid, allocated_amount: posMoney, alert_threshold: z.coerce.number().min(1).max(200).default(80) })).default([]),
+  allocations: Allocations,
 }).refine((b) => b.end_date >= b.start_date, { path: ["end_date"], message: "End date must be after start date" })
   .refine((b) => b.allocations.reduce((a, x) => a.plus(D(x.allocated_amount)), D(0)).lte(D(b.total_budget)), { path: ["allocations"], message: "Category allocations exceed the total budget" })
   .refine((b) => new Set(b.allocations.map((a) => a.category_id)).size === b.allocations.length, { path: ["allocations"], message: "Each category can only be allocated once" });
@@ -95,14 +96,14 @@ export const RecurringInput = z.object({
   transaction_type: z.enum(["income", "expense", "transfer"]),
   payment_kind: z.enum(["credit_card_bill", "emi", "insurance", "rent", "utility", "subscription", "sip", "salary", "other"]),
   amount: posMoney.refine((v) => D(v).gt(0), "Amount must be greater than zero"),
-  category_id: uuid.optional().or(z.literal("")).transform((v) => v || undefined),
+  category_id: uuid.optional(),
   account_id: uuid,
-  counter_account_id: uuid.optional().or(z.literal("")).transform((v) => v || undefined),
+  counter_account_id: uuid.optional(),
   merchant_name: z.string().trim().max(120).optional(),
   frequency: z.enum(["daily", "weekly", "monthly", "quarterly", "yearly"]),
   interval_value: z.coerce.number().int().min(1).max(52).default(1),
   start_date: isoDate,
-  end_date: isoDate.optional().or(z.literal("")).transform((v) => v || undefined),
+  end_date: isoDate.optional(),
   auto_post: z.boolean().default(false),
 }).superRefine((r, ctx) => {
   if (r.transaction_type === "transfer" && !r.counter_account_id) ctx.addIssue({ code: "custom", path: ["counter_account_id"], message: "Choose the destination account" });
@@ -222,7 +223,7 @@ export const GoalInput = z.object({
   target_date: isoDate,
   expected_return: z.coerce.number().min(-50).max(100).default(0),
   priority: z.enum(["high", "medium", "low"]).default("medium"),
-  linked_account_id: uuid.optional().or(z.literal("")).transform((v) => v || undefined),
+  linked_account_id: uuid.optional(),
 });
 
 export async function createGoal(db: Db, g: z.infer<typeof GoalInput>) {

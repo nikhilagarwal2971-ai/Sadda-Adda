@@ -1,0 +1,89 @@
+/* Nexus Finance design tokens — the single source of visual truth. */
+:root {
+  --bg: #f5f7fb;
+  --sidebar: #111827;
+  --sidebar-2: #1a2233;
+  --sidebar-text: #a9b2c3;
+  --accent: #5267e8;
+  --accent-hover: #4356d6;
+  --accent-soft: #eef0fd;
+  --accent-2: #7c5ce0;
+  --positive: #159b73;
+  --positive-soft: #e7f6f1;
+  --negative: #d95757;
+  --negative-soft: #fcecec;
+  --warning: #c98a14;
+  --warning-soft: #fdf5e3;
+  --surface: #ffffff;
+  --surface-2: #f9fafc;
+  --text: #172033;
+  --text-muted: #7a8496;
+  --text-faint: #a3acbd;
+  --border: #e8ecf2;
+  --border-strong: #d6dce6;
+  --focus: 0 0 0 3px rgba(82, 103, 232, 0.28);
+
+  --hero: linear-gradient(135deg, #141c30 0%, #1d2747 55%, #2a2f6b 100%);
+
+  --font: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fs-figure: 34px;
+  --fs-title: 26px;
+  --fs-section: 18px;
+  --fs-card: 15px;
+  --fs-body: 14px;
+  --fs-small: 13px;
+  --fs-meta: 12px;
+  --fs-micro: 11px;
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-7: 32px;
+  --sp-8: 40px;
+
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.04), 0 1px 3px rgba(17, 24, 39, 0.04);
+  --shadow: 0 2px 6px rgba(17, 24, 39, 0.04), 0 8px 24px rgba(17, 24, 39, 0.06);
+  --shadow-lg: 0 24px 60px rgba(17, 24, 39, 0.18);
+
+  --sidebar-w: 240px;
+  --panel-w: 320px;
+  --topbar-h: 64px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 160ms;
+
+  /* chart palette (categorical, colour-blind aware ordering) */
+  --c1: #5267e8;
+  --c2: #7c5ce0;
+  --c3: #3fa7d6;
+  --c4: #159b73;
+  --c5: #f2a541;
+  --c6: #e0607e;
+  --c7: #d9825b;
+  --c8: #6b7a99;
+  --c9: #a3acbd;
+}
+
+[data-theme="dark"] {
+  --bg: #0c111c;
+  --surface: #141b2a;
+  --surface-2: #192234;
+  --text: #e6e9f0;
+  --text-muted: #96a0b3;
+  --text-faint: #6b7489;
+  --border: #232d40;
+  --border-strong: #2e3a52;
+  --accent-soft: #1d2447;
+  --positive-soft: #0f2a24;
+  --negative-soft: #2e1717;
+  --warning-soft: #2c2410;
+  --shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+}

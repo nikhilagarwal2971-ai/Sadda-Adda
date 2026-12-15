@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { Db } from "../db";
+import { inSeries, type Db } from "../db";
 import { D, money } from "../finance/decimal";
 
 const uuid = z.string().uuid();
@@ -12,10 +12,10 @@ export const TransactionInput = z.object({
   amount,
   description: z.string().trim().min(1, "Description is required").max(300),
   account_id: uuid,
-  counter_account_id: uuid.optional().or(z.literal("")).transform((v) => v || undefined),
-  category_id: uuid.optional().or(z.literal("")).transform((v) => v || undefined),
+  counter_account_id: uuid.optional(),
+  category_id: uuid.optional(),
   merchant_name: z.string().trim().max(120).optional(),
-  payment_method: z.enum(["upi", "debit_card", "credit_card", "net_banking", "cash", "cheque", "auto_debit", "wallet", "other"]).optional().or(z.literal("")).transform((v) => v || undefined),
+  payment_method: z.enum(["upi", "debit_card", "credit_card", "net_banking", "cash", "cheque", "auto_debit", "wallet", "other"]).optional(),
   notes: z.string().max(2000).optional(),
   beneficiary: z.string().trim().max(80).optional(),
   status: z.enum(["posted", "cleared"]).default("posted"),
@@ -164,14 +164,13 @@ export async function getTransaction(db: Db, id: string) {
 
 export async function search(db: Db, q: string) {
   const like = `%${q.replace(/[%_]/g, "\\$&")}%`;
-  const [tx, accounts, categories, merchants] = await Promise.all([
-    db.query(`select t.id, t.description, t.transaction_date, t.amount, t.transaction_type, m.merchant_name
+  const [tx, accounts, categories, merchants] = await inSeries([
+    () => db.query(`select t.id, t.description, t.transaction_date, t.amount, t.transaction_type, m.merchant_name
                 from transactions t left join merchants m on m.id = t.merchant_id
                where t.status <> 'void' and (t.description ilike $1 or m.merchant_name ilike $1 or t.transaction_number ilike $1)
                order by t.transaction_date desc limit 8`, [like]),
-    db.query("select id, account_name, account_type, institution_name from accounts where account_name ilike $1 or institution_name ilike $1 limit 5", [like]),
-    db.query("select id, name, category_type from categories where name ilike $1 and is_active limit 5", [like]),
-    db.query("select id, merchant_name from merchants where merchant_name ilike $1 limit 5", [like]),
-  ]);
+    () => db.query("select id, account_name, account_type, institution_name from accounts where account_name ilike $1 or institution_name ilike $1 limit 5", [like]),
+    () => db.query("select id, name, category_type from categories where name ilike $1 and is_active limit 5", [like]),
+    () => db.query("select id, merchant_name from merchants where merchant_name ilike $1 limit 5", [like])]);
   return { transactions: tx.rows, accounts: accounts.rows, categories: categories.rows, merchants: merchants.rows };
 }

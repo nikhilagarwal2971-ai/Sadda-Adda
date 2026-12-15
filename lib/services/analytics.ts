@@ -1,4 +1,4 @@
-import type { Db } from "../db";
+import { inSeries, type Db } from "../db";
 import { D, money } from "../finance/decimal";
 import {
   calculateBudgetUtilisation, calculateCashFlow, calculateCategoryBreakdown, calculateMonthlyExpenses, calculateMonthlyIncome,
@@ -49,10 +49,9 @@ export async function cashFlowSeries(db: Db, today: string, g: Granularity, coun
 }
 
 export async function categoryBreakdown(db: Db, cur: { start: string; end: string }, prev: { start: string; end: string }) {
-  const [curLines, prevLines, cats] = await Promise.all([
-    periodLines(db, cur.start, cur.end), periodLines(db, prev.start, prev.end),
-    db.query("select id, name, colour from categories where parent_id is null and category_type = 'expense'"),
-  ]);
+  const [curLines, prevLines, cats] = await inSeries([
+    () => periodLines(db, cur.start, cur.end), () => periodLines(db, prev.start, prev.end),
+    () => db.query("select id, name, colour from categories where parent_id is null and category_type = 'expense'")]);
   const prevMap = new Map(calculateCategoryBreakdown(prevLines.filter((l) => l.category_type === "expense")).map((r) => [r.categoryId, r.amount]));
   const catMap = new Map(cats.rows.map((c) => [c.id, c]));
   return calculateCategoryBreakdown(curLines.filter((l) => l.category_type === "expense")).map((r) => {
